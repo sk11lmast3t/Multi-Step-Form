@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Multi-Step Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        
+        .progress-line {
+            transition: width 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex justify-center items-center min-h-screen p-4">
+
+    <div class="w-full max-w-2xl bg-white shadow-xl rounded-xl p-8">
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-6 border-b pb-4">New Project Application</h1>
+        
+        <div id="progress-indicator" class="flex justify-between items-start relative mb-12">
+            <div class="absolute top-1/2 left-0 right-0 h-1 bg-gray-200 -z-10 transform -translate-y-1/2"></div>
+            <div id="progress-line" class="absolute top-1/2 left-0 h-1 bg-indigo-500 -z-10 transform -translate-y-1/2 w-0 progress-line"></div>
+            
+            <div data-step="1" class="step-item flex flex-col items-center transition-all duration-300">
+                <div class="step-circle w-10 h-10 flex justify-center items-center rounded-full border-4 border-indigo-500 bg-indigo-500 text-white font-bold text-lg shadow-md">1</div>
+                <span class="text-sm font-medium text-indigo-600 mt-2 whitespace-nowrap">Basic Info</span>
+            </div>
+            
+            <div data-step="2" class="step-item flex flex-col items-center opacity-50 transition-all duration-300">
+                <div class="step-circle w-10 h-10 flex justify-center items-center rounded-full border-4 border-gray-300 bg-white text-gray-400 font-bold text-lg">2</div>
+                <span class="text-sm font-medium text-gray-500 mt-2 whitespace-nowrap">Details</span>
+            </div>
+            
+            <div data-step="3" class="step-item flex flex-col items-center opacity-50 transition-all duration-300">
+                <div class="step-circle w-10 h-10 flex justify-center items-center rounded-full border-4 border-gray-300 bg-white text-gray-400 font-bold text-lg">3</div>
+                <span class="text-sm font-medium text-gray-500 mt-2 whitespace-nowrap">Confirm</span>
+            </div>
+        </div>
+        
+        <form id="multi-step-form">
+            <div data-step-content="1" class="step-content">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-700">Tell us about yourself</h2>
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Full Name</label>
+                    <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., Jane Doe">
+                    <p data-error-for="name" class="text-red-500 text-xs mt-1 hidden">Please provide your name.</p>
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., name@example.com">
+                    <p data-error-for="email" class="text-red-500 text-xs mt-1 hidden">A valid email is required.</p>
+                </div>
+            </div>
+
+            <div data-step-content="2" class="step-content hidden">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-700">What's your project idea?</h2>
+                <div class="mb-4">
+                    <label for="project-name" class="block text-sm font-medium text-gray-700 mb-1">Project Name</label>
+                    <input type="text" id="project-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="">
+                    <p data-error-for="project-name" class="text-red-500 text-xs mt-1 hidden">Project name is necessary.</p>
+                </div>
+                <div class="mb-6">
+                    <label for="project-scope" class="block text-sm font-medium text-gray-700 mb-1">Estimated Scope</label>
+                    <select id="project-scope" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 appearance-none">
+                        <option value="">-- Select Scope --</option>
+                        <option value="small">Small (Less than 1 month)</option>
+                        <option value="medium">Medium (1-3 months)</option>
+                        <option value="large">Large (Over 3 months)</option>
+                    </select>
+                    <p data-error-for="project-scope" class="text-red-500 text-xs mt-1 hidden">Please define the scope.</p>
+                </div>
+            </div>
+
+            <div data-step-content="3" class="step-content hidden">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-700">Review and Confirm</h2>
+                <div class="bg-indigo-50 p-4 rounded-lg space-y-3">
+                    <div class="flex justify-between border-b pb-1">
+                        <span class="text-sm font-medium text-gray-600">Full Name:</span>
+                        <span id="review-name" class="text-sm font-semibold text-gray-800"></span>
+                    </div>
+                    <div class="flex justify-between border-b pb-1">
+                        <span class="text-sm font-medium text-gray-600">Email:</span>
+                        <span id="review-email" class="text-sm font-semibold text-gray-800"></span>
+                    </div>
+                    <div class="flex justify-between border-b pb-1">
+                        <span class="text-sm font-medium text-gray-600">Project Name:</span>
+                        <span id="review-project-name" class="text-sm font-semibold text-gray-800"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-sm font-medium text-gray-600">Project Scope:</span>
+                        <span id="review-project-scope" class="text-sm font-semibold text-gray-800 capitalize"></span>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 rounded">
+                    <p class="text-sm"><i class="fas fa-info-circle mr-2"></i>Double-check your information before submitting.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-between mt-8 pt-4 border-t">
+                <button type="button" id="prev-btn" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100 transition duration-150 invisible">
+                    <i class="fas fa-chevron-left mr-2"></i> Go Back
+                </button>
+                <button type="button" id="next-btn" class="px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-150">
+                    Next Step <i class="fas fa-chevron-right ml-2"></i>
+                </button>
+                <button type="submit" id="submit-btn" class="px-6 py-2 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-150 hidden">
+                    <i class="fas fa-check-circle mr-2"></i> Confirm & Complete Application
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
